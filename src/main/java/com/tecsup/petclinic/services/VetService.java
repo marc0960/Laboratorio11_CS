@@ -1,0 +1,11 @@
+package com.tecsup.petclinic.services;
+
+import com.tecsup.petclinic.entities.Vet;
+import com.tecsup.petclinic.exception.VetNotFoundException;
+
+public interface VetService {
+    Vet findById(Long id) throws VetNotFoundException;
+    Vet create(Vet vet);
+    Vet update(Vet vet);
+    void delete(Long id) throws VetNotFoundException;
+}

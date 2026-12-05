@@ -142,7 +142,18 @@ CREATE TABLE IF NOT EXISTS visits (
     ON DELETE SET NULL 
     ON UPDATE CASCADE
 );
-
+CREATE TABLE IF NOT EXISTS vet_specialties (
+  id INT AUTO_INCREMENT,
+  vet_id INT NOT NULL,
+  specialty_id INT NOT NULL,
+  certification_date DATE,
+  years_experience INT DEFAULT 0,
+  is_primary BOOLEAN DEFAULT FALSE,
+  notes VARCHAR(255),
+  PRIMARY KEY (id),
+  FOREIGN KEY (vet_id) REFERENCES vets(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  FOREIGN KEY (specialty_id) REFERENCES specialties(id) ON DELETE CASCADE ON UPDATE CASCADE
+);
 CREATE INDEX idx_visits_pet_id ON visits(pet_id);
 CREATE INDEX idx_visits_vet_id ON visits(vet_id);
 CREATE INDEX idx_visits_date ON visits(visit_date);
